@@ -32,3 +32,7 @@ path = "src/bin/rom-animated-noise.rs"
 [[bin]]
 name = "rom-trunner"
 path = "src/bin/rom-trunner.rs"
+
+[[bin]]
+name = "rom-snake"
+path = "src/bin/rom-snake.rs"
