@@ -146,9 +146,7 @@ fn parse_sprite(rows: [&str; 8], palette: &[(char, u8)]) -> Sprite {
 }
 
 fn empty_sprite() -> Sprite {
-    let mut s = [BG; 64];
-    s[3 * 8 + 3] = rgb(0, 2, 0);
-    s
+    [BG; 64]
 }
 
 fn wall_sprite() -> Sprite {
@@ -161,22 +159,22 @@ fn wall_sprite() -> Sprite {
     )
 }
 
-fn segment_sprite(border: u8, fill: u8, light: u8) -> Sprite {
+fn segment_sprite(border: u8, fill: u8) -> Sprite {
     parse_sprite(
         [
-            "dddddddd", "dffffffd", "dflfffdd", "dffffffd", "dffffffd", "dffffffd", "dffffffd",
+            "dddddddd", "dffffffd", "dffffffd", "dffffffd", "dffffffd", "dffffffd", "dffffffd",
             "dddddddd",
         ],
-        &[('d', border), ('f', fill), ('l', light)],
+        &[('d', border), ('f', fill)],
     )
 }
 
 fn body_sprite() -> Sprite {
-    segment_sprite(rgb(0, 2, 0), rgb(0, 4, 0), rgb(2, 5, 2))
+    segment_sprite(rgb(0, 2, 0), rgb(0, 4, 0))
 }
 
 fn head_sprite(dir: u8) -> Sprite {
-    let mut s = segment_sprite(rgb(0, 2, 0), rgb(0, 5, 0), rgb(3, 5, 3));
+    let mut s = segment_sprite(rgb(0, 2, 0), rgb(0, 5, 0));
     let (eyes, pupils): ([(usize, usize); 2], [(usize, usize); 2]) = match dir {
         UP => ([(2, 2), (2, 5)], [(1, 2), (1, 5)]),
         DOWN => ([(5, 2), (5, 5)], [(6, 2), (6, 5)]),
@@ -195,22 +193,15 @@ fn head_sprite(dir: u8) -> Sprite {
 fn food_sprite() -> Sprite {
     parse_sprite(
         [
-            "...sll..", "..rrrr..", ".rhrrrr.", ".rhrrrr.", ".rrrrrR.", ".rrrrRR.", "..rrRR..",
-            "...RR...",
+            "..rrrr..", ".rrrrrr.", "rrrrrrrr", "rrrrrrrr", "rrrrrrrr", "rrrrrrrr", ".rrrrrr.",
+            "..rrrr..",
         ],
-        &[
-            ('.', BG),
-            ('s', rgb(2, 1, 0)),
-            ('l', rgb(0, 4, 0)),
-            ('r', rgb(5, 0, 0)),
-            ('R', rgb(3, 0, 0)),
-            ('h', rgb(5, 3, 3)),
-        ],
+        &[('.', BG), ('r', rgb(5, 0, 0))],
     )
 }
 
 fn dead_head_sprite() -> Sprite {
-    let mut s = segment_sprite(rgb(1, 1, 1), rgb(3, 3, 3), rgb(4, 4, 4));
+    let mut s = segment_sprite(rgb(1, 1, 1), rgb(3, 3, 3));
     for (r, c) in [
         (2, 1),
         (2, 3),
@@ -229,7 +220,7 @@ fn dead_head_sprite() -> Sprite {
 }
 
 fn dead_body_sprite() -> Sprite {
-    segment_sprite(rgb(1, 1, 1), rgb(3, 3, 3), rgb(4, 4, 4))
+    segment_sprite(rgb(1, 1, 1), rgb(3, 3, 3))
 }
 
 fn sprites() -> [Sprite; 8] {
